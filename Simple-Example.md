@@ -20,7 +20,7 @@ func init(){
    }   
 }
 
-// Struct tags are used to map struct field to fields in the database
+// Struct tags are used to map struct fieldd to fields in the database
 type Person struct {
    Id string       `gorethink:"id,omitempty"`
    Name string  `gorethink:"name"`
