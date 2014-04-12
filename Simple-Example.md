@@ -2,44 +2,45 @@
 package main
 
 import (
-   r "github.com/dancannon/gorethink"
-   "fmt"
+	"fmt"
+
+	r "github.com/dancannon/gorethink"
 )
 
 var session *r.Session
 
-func init(){
-   var err error
-   session, err = r.Connect(map[string]interface{}{
-      "address":     "localhost:28015",
-      "database":    "test",
-   })  
-   if err != nil {
-      fmt.Println(err)
-      return
-   }   
+func init() {
+	var err error
+	session, err := r.Connect(r.ConnectOpts{
+		Address:  "localhost:28015",
+		Database: "test",
+	})
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 }
 
 // Struct tags are used to map struct fields to fields in the database
 type Person struct {
-   Id string    `gorethink:"id,omitempty"`
-   Name string  `gorethink:"name"`
-   Place string `gorethink:"place"`
+	Id    string `gorethink:"id,omitempty"`
+	Name  string `gorethink:"name"`
+	Place string `gorethink:"place"`
 }
 
-func main(){
-   // fetch all records from "persons" table
-   rows,_ := r.Table("persons").Run(session)
-   var persons []Person
-   for rows.Next(){
-      var p Person
-      err := rows.Scan(&p)
-      if err != nil {
-         fmt.Println(err)
-         return
-      }   
-      persons = append(persons, p)
-   }   
-   fmt.Println(persons)
+func main() {
+	// fetch all records from "persons" table
+	rows, _ := r.Table("persons").Run(session)
+	var persons []Person
+	for rows.Next() {
+		var p Person
+		err := rows.Scan(&p)
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+		persons = append(persons, p)
+	}
+	fmt.Println(persons)
 }
 ```
