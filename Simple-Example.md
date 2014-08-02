@@ -32,15 +32,7 @@ func main() {
 	// fetch all records from "persons" table
 	rows, _ := r.Table("persons").Run(session)
 	var persons []Person
-	for rows.Next() {
-		var p Person
-		err := rows.Scan(&p)
-		if err != nil {
-			fmt.Println(err)
-			return
-		}
-		persons = append(persons, p)
-	}
+	_ := rows.All(&persons)
 	fmt.Println(persons)
 }
 ```
