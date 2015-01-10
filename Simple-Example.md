@@ -11,7 +11,7 @@ var session *r.Session
 
 func init() {
 	var err error
-	session, err := r.Connect(r.ConnectOpts{
+	session, err = r.Connect(r.ConnectOpts{
 		Address:  "localhost:28015",
 		Database: "test",
 	})
