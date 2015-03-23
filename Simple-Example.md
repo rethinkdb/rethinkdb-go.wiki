@@ -32,7 +32,7 @@ func main() {
 	// fetch all records from "persons" table
 	rows, _ := r.Table("persons").Run(session)
 	var persons []Person
-	_ := rows.All(&persons)
+	_ = rows.All(&persons)
 	fmt.Println(persons)
 }
 ```
