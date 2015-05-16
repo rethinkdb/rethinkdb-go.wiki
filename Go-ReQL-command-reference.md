@@ -171,17 +171,16 @@ All ReQL queries begin from the top-level module.
 - [UUID](https://godoc.org/github.com/dancannon/gorethink#UUID) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
 
 # Geospatial commands
-- [Circle](https://godoc.org/github.com/dancannon/gorethink#Circle) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Distance](https://godoc.org/github.com/dancannon/gorethink#Term.Distance) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Fill](https://godoc.org/github.com/dancannon/gorethink#Term.Fill) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [GeoJSON](https://godoc.org/github.com/dancannon/gorethink#GeoJSON) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [ToGeoJSON](https://godoc.org/github.com/dancannon/gorethink#Term.ToGeoJSON) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [GetIntersecting](https://godoc.org/github.com/dancannon/gorethink#Term.GetIntersecting) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [GetNearest](https://godoc.org/github.com/dancannon/gorethink#Term.GetNearest) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Includes](https://godoc.org/github.com/dancannon/gorethink#Term.Includes) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Intersects](https://godoc.org/github.com/dancannon/gorethink#Term.Intersects) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Line](https://godoc.org/github.com/dancannon/gorethink#Line) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Point](https://godoc.org/github.com/dancannon/gorethink#Point) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [Polygon](https://godoc.org/github.com/dancannon/gorethink#Polygon) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [PolygonSub](https://godoc.org/github.com/dancannon/gorethink#Term.PolygonSub) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
-- [UUID](https://godoc.org/github.com/dancannon/gorethink#UUID) - Return a UUID (universally unique identifier), a string that can be used as a unique ID.
+- [Circle](https://godoc.org/github.com/dancannon/gorethink#Circle) - Construct a circular line or polygon.
+- [Distance](https://godoc.org/github.com/dancannon/gorethink#Term.Distance) - Compute the distance between a point and another geometry object.
+- [Fill](https://godoc.org/github.com/dancannon/gorethink#Term.Fill) - Convert a Line object into a Polygon object.
+- [GeoJSON](https://godoc.org/github.com/dancannon/gorethink#GeoJSON) - Convert a GeoJSON object to a ReQL geometry object.
+- [ToGeoJSON](https://godoc.org/github.com/dancannon/gorethink#Term.ToGeoJSON) - Convert a ReQL geometry object to a GeoJSON object.
+- [GetIntersecting](https://godoc.org/github.com/dancannon/gorethink#Term.GetIntersecting) - Get all documents where the given geometry object intersects the geometry object of the requested geospatial index.
+- [GetNearest](https://godoc.org/github.com/dancannon/gorethink#Term.GetNearest) - Get all documents where the specified geospatial index is within a certain distance of the specified point (default 100 kilometers).
+- [Includes](https://godoc.org/github.com/dancannon/gorethink#Term.Includes) - Tests whether a geometry object is completely contained within another.
+- [Intersects](https://godoc.org/github.com/dancannon/gorethink#Term.Intersects) - Tests whether two geometry objects intersect with one another. 
+- [Line](https://godoc.org/github.com/dancannon/gorethink#Line) - Construct a geometry object of type Line.
+- [Point](https://godoc.org/github.com/dancannon/gorethink#Point) - Construct a geometry object of type Point.
+- [Polygon](https://godoc.org/github.com/dancannon/gorethink#Polygon) - Construct a geometry object of type Polygon.
+- [PolygonSub](https://godoc.org/github.com/dancannon/gorethink#Term.PolygonSub) - Use polygon2 to “punch out” a hole in polygon1.
