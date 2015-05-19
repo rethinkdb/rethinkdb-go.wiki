@@ -19,7 +19,7 @@ type Person struct {
 func init() {
     var err error
     session, err = r.Connect(r.ConnectOpts{
-        Address:  "192.168.1.105:28015",
+        Address:  "localhost:28015",
         Database: "test",
     })
     if err != nil {
