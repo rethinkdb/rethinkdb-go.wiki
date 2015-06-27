@@ -1,6 +1,6 @@
-package main
+    package main
 
-import (
+    import (
 	"encoding/json"
 	"fmt"
 
